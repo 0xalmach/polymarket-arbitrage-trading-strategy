@@ -15,6 +15,7 @@
 ![Tests](https://img.shields.io/badge/tests-51%20passing-brightgreen)
 ![Dependencies](https://img.shields.io/badge/dependencies-0-blue)
 [![License: MIT](https://img.shields.io/badge/license-MIT-yellow.svg)](LICENSE)
+[![Telegram](https://img.shields.io/badge/Telegram-@almachquant-26A5E4?logo=telegram&logoColor=white)](https://t.me/almachquant)
 
 [Quick start](#-quick-start) ·
 [Strategies](#-the-five-strategies-at-a-glance) ·
@@ -507,7 +508,7 @@ test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 test every_strategy_reports_a_decision ... ok
 test reports_are_reproducible ... ok
 
-test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.70s
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.73s
 
 # tests/dutch_book.rs
 

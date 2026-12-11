@@ -15,6 +15,7 @@
 ![Tests](https://img.shields.io/badge/tests-{{TEST_COUNT}}%20passing-brightgreen)
 ![Dependencies](https://img.shields.io/badge/dependencies-0-blue)
 [![License: MIT](https://img.shields.io/badge/license-MIT-yellow.svg)](LICENSE)
+[![Telegram](https://img.shields.io/badge/Telegram-@almachquant-26A5E4?logo=telegram&logoColor=white)](https://t.me/almachquant)
 
 [Quick start](#-quick-start) ·
 [Strategies](#-the-five-strategies-at-a-glance) ·
