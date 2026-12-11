@@ -109,9 +109,9 @@ Every strategy below is a thin edge, and **taker fees are the biggest cost**. Bo
 
 **Polymarket** ([docs](https://docs.polymarket.com/trading/fees.md)). Makers pay nothing.
 
-$$
+```math
 \text{fee}_{\text{PM}} = C \cdot \text{feeRate} \cdot p\,(1-p)
-$$
+```
 
 | Category | feeRate | Fee per share at 50 ¢ |
 |---|:-:|:-:|
@@ -121,9 +121,9 @@ $$
 
 **Kalshi** (standard taker schedule, rounded **up** to the cent per order):
 
-$$
+```math
 \text{fee}_{\text{K}} = \left\lceil 0.07 \cdot C \cdot P\,(1-P) \right\rceil_{\text{cent}}
-$$
+```
 
 Both are implemented in [`src/fees.rs`](src/fees.rs) and unit-tested against the values in Polymarket's published fee table.
 
@@ -149,21 +149,21 @@ flowchart TD
 
 **Math.** The *marginal* set is worth taking while
 
-$$
+```math
 \underbrace{a_{\text{YES}} + a_{\text{NO}}}_{\text{asks at current level}} + f(a_{\text{YES}}) + f(a_{\text{NO}}) \;\le\; 1 - \beta
-$$
+```
 
 and for the mint side
 
-$$
+```math
 b_{\text{YES}} + b_{\text{NO}} - f(b_{\text{YES}}) - f(b_{\text{NO}}) \;\ge\; 1 + \beta
-$$
+```
 
 where *f(p)* is the per-share fee and *β* is a safety buffer that covers latency and partial-fill risk. Profit on the whole fill:
 
-$$
+```math
 \Pi = S \cdot 1 \;-\; \sum_{\text{legs}}\sum_{\text{levels}} p_\ell\,q_\ell \;-\; \text{fees}
-$$
+```
 
 **How the engine sizes it** ([`src/basket.rs`](src/basket.rs)): it walks both ask ladders *level by level*, at each step taking the largest quantity **both** legs can fill. It stops as soon as the next set would no longer clear the buffer. That's why it buys 200 sets in the example below rather than the 120 at top-of-book or the 1,220 that the deeper book would allow.
 
@@ -197,15 +197,15 @@ flowchart LR
 
 **Math.** With *n* mutually exclusive outcomes:
 
-$$
+```math
 \sum_{i=1}^{n} \left(a^{\text{YES}}_i + f(a^{\text{YES}}_i)\right) < 1 - \beta
 \quad\Longrightarrow\quad \text{buy the YES basket, payout } 1
-$$
+```
 
-$$
+```math
 \sum_{i=1}^{n} \left(a^{\text{NO}}_i + f(a^{\text{NO}}_i)\right) < (n-1) - \beta
 \quad\Longrightarrow\quad \text{buy the NO basket, payout } n-1
-$$
+```
 
 The NegRisk adapter's `convertPositions` (NO tokens → YES tokens + USDC) is what keeps the NO side tied to the YES side on-chain.
 
@@ -243,9 +243,9 @@ sequenceDiagram
 
 **Math.**
 
-$$
+```math
 a^{\text{YES}}_A + a^{\text{NO}}_B + f_A\!\left(a^{\text{YES}}_A\right) + f_B\!\left(a^{\text{NO}}_B\right) \;<\; 1 - \beta_{\text{exec}} - \beta_{\text{resolution}}
-$$
+```
 
 The extra **resolution buffer** *β*<sub>resolution</sub> prices in the risk that the venues' rules disagree (different data sources, cut-off times, or "announced" vs "effective"). If they do, both legs can lose. The engine tries both pairings and returns the better one.
 
@@ -279,21 +279,21 @@ sequenceDiagram
 
 **Math.** Under a lognormal (GBM) model with zero drift, UP pays $1 if *S<sub>T</sub> > K*:
 
-$$
+```math
 P(\text{up}) = \Phi(d_2), \qquad d_2 = \frac{\ln(S/K) - \tfrac12\sigma^2\tau}{\sigma\sqrt{\tau}}
-$$
+```
 
 The bot buys when the post-fee edge clears a threshold *θ*:
 
-$$
+```math
 \text{edge} = P(\text{up}) - a_{\text{UP}} - \text{feeRate}\cdot a_{\text{UP}}(1 - a_{\text{UP}}) \;\ge\; \theta
-$$
+```
 
 and sizes with **fractional Kelly** for a binary contract bought at price *p* with model probability *q*:
 
-$$
+```math
 f^{*} = \frac{q - p}{1 - p}, \qquad \text{stake} = \lambda \cdot f^{*} \cdot \text{bankroll}, \quad \lambda = \tfrac14
-$$
+```
 
 **Run it:** `cargo run -- 4`
 
@@ -331,25 +331,25 @@ flowchart LR
 
 **Quoting math** (Avellaneda & Stoikov, 2008, adapted to a [0, 1] price range):
 
-$$
+```math
 r = m - q\,\gamma\,\sigma^2\tau, \qquad
 \delta = \gamma\sigma^2\tau + \frac{2}{\gamma}\ln\!\left(1 + \frac{\gamma}{k}\right), \qquad
 \text{bid} = r - \tfrac{\delta}{2},\;\; \text{ask} = r + \tfrac{\delta}{2}
-$$
+```
 
 **Reward math** (Polymarket's [liquidity-rewards formula](https://docs.polymarket.com/market-makers/liquidity-rewards.md)). Each order at distance *s* from the mid, within the max spread *v*, scores:
 
-$$
+```math
 S(v, s) = \left(\frac{v - s}{v}\right)^{2} b
-$$
+```
 
-$$
+```math
 Q_{\min} =
 \begin{cases}
 \max\!\big(\min(Q_{\text{one}}, Q_{\text{two}}),\; \max(Q_{\text{one}}/c,\; Q_{\text{two}}/c)\big) & m \in [0.10, 0.90] \\[4pt]
 \min(Q_{\text{one}}, Q_{\text{two}}) & \text{otherwise}
 \end{cases}
-$$
+```
 
 Because the score is quadratic, quoting **1 ¢ from mid scores 4× more than 2 ¢**. Two-sided quotes score fully, one-sided quotes score only 1/*c* (with *c* = 3), and near the extremes only two-sided quotes count at all.
 
