@@ -1,0 +1,28 @@
+[package]
+name = "polymarket-strategies"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.75"
+description = "Research toolkit: five competitive Polymarket strategies (Dutch-book, NegRisk rebalancing, cross-venue, fair-value latency, reward-aware market making) with deterministic simulations."
+license = "MIT"
+readme = "README.md"
+repository = "https://github.com/0xalmach/polymarket-arbitrage-trading-strategy"
+keywords = ["polymarket", "prediction-markets", "arbitrage", "market-making", "trading"]
+categories = ["finance", "simulation"]
+
+[lib]
+name = "pm_strategies"
+path = "src/lib.rs"
+
+[[bin]]
+name = "pm-strategies"
+path = "src/main.rs"
+
+# Zero runtime dependencies on purpose: everything (normal CDF, RNG, order-book
+# math) is implemented in-crate so the repo builds offline and every number in
+# the README can be reproduced bit-for-bit.
+[dependencies]
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
